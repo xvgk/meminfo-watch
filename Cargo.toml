@@ -1,0 +1,9 @@
+[package]
+name = "meminfo-watch"
+version = "0.1.0"
+edition = "2021"
+authors = ["xvgk"]
+description = "Report Linux memory pressure from /proc/meminfo against thresholds."
+license = "MIT"
+
+[dependencies]
