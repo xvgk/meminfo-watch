@@ -57,6 +57,13 @@ fn rejects_missing_total() {
 }
 
 #[test]
+fn exact_critical_threshold_is_critical() {
+    let input = "MemTotal: 1000 kB\nMemAvailable: 100 kB\n";
+    let info = parse_meminfo(Cursor::new(input)).expect("sample parses");
+    assert_eq!(info.pressure(80.0, 90.0), Pressure::Critical);
+}
+
+#[test]
 fn formats_report_line() {
     let info = parse_meminfo(Cursor::new(SAMPLE)).expect("sample parses");
     let report = format_report(&info, 90.0, 95.0);
